@@ -7,6 +7,8 @@ Browser extension (Chromium + Firefox) that **copies** a Confluence Cloud page *
 - Images/attachments are kept as **links only** (`![](URL)`); no files are downloaded
 - Elements with no 1:1 Markdown equivalent degrade gracefully (panel → blockquote, expand → `<details>`, mention → `@name`)
 
+![The Copy MD button next to Edit in the page header, and the "Export to Markdown" item in the ••• → Export menu](assets/screenshot-copy-and-export.png)
+
 ## Usage
 
 - **Copy**: a **`Copy MD`** button injected next to the page's **Edit** button in the header, or the shortcut `Ctrl+Shift+M` (`Cmd+Shift+M` on macOS)
