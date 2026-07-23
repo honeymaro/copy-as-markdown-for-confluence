@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Copy as Markdown for Confluence</title>
+    <style>
+      :root { color-scheme: light dark; }
+      * { box-sizing: border-box; }
+      body {
+        width: 300px; margin: 0; padding: 14px 16px;
+        font: 13px/1.5 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+        color: #172b4d; background: #fff;
+      }
+      .head { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
+      .head .logo { flex: 0 0 auto; width: 32px; height: 32px; border-radius: 7px; }
+      h1 { margin: 0 0 2px; font-size: 14px; font-weight: 700; }
+      .sub { margin: 0; color: #626f86; font-size: 12px; }
+      .row {
+        display: flex; align-items: flex-start; gap: 12px;
+        padding: 10px; border: 1px solid rgba(9,30,66,0.12); border-radius: 8px;
+      }
+      .row .text { flex: 1; }
+      .row strong { display: block; font-size: 13px; }
+      .row small { color: #626f86; }
+      /* Toggle switch */
+      .switch { position: relative; flex: 0 0 auto; width: 36px; height: 20px; margin-top: 1px; }
+      .switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+      .track {
+        position: absolute; inset: 0; border-radius: 999px; background: #b3b9c4;
+        transition: background .15s ease;
+      }
+      .track::after {
+        content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
+        border-radius: 50%; background: #fff; transition: transform .15s ease;
+        box-shadow: 0 1px 2px rgba(9,30,66,0.25);
+      }
+      .switch input:checked + .track { background: #1868db; }
+      .switch input:checked + .track::after { transform: translateX(16px); }
+      .switch input:focus-visible + .track { outline: 2px solid #1868db; outline-offset: 2px; }
+      .notice {
+        margin: 10px 0 0; padding: 8px 10px; border-radius: 6px;
+        background: rgba(255,171,0,0.14); color: #974f0c; font-size: 12px;
+      }
+      .notice[hidden] { display: none; }
+      .hint { margin: 12px 2px 0; color: #626f86; font-size: 11px; }
+      kbd {
+        font: inherit; font-size: 11px; background: rgba(9,30,66,0.08);
+        border-radius: 4px; padding: 1px 5px;
+      }
+      @media (prefers-color-scheme: dark) {
+        body { color: #c7d1db; background: #1f242b; }
+        .row { border-color: rgba(166,180,200,0.2); }
+        .sub, .row small, .hint { color: #96a0af; }
+        kbd { background: rgba(166,180,200,0.16); }
+        .notice { background: rgba(255,171,0,0.16); color: #f5cd47; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="head">
+      <img class="logo" src="icons/icon-48.png" width="32" height="32" alt="" />
+      <div>
+        <h1>Copy as Markdown for Confluence</h1>
+        <p class="sub">Settings apply to all open Confluence tabs instantly.</p>
+      </div>
+    </header>
+
+    <label class="row">
+      <span class="text">
+        <strong>Override <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>C</kbd></strong>
+        <small>On a Confluence page, copy the current selection as Markdown.</small>
+      </span>
+      <span class="switch">
+        <input type="checkbox" id="overrideCopy" />
+        <span class="track"></span>
+      </span>
+    </label>
+
+    <p class="notice" id="notice" role="status" hidden>
+      Setting changed. Reload any open Confluence tab for it to take effect.
+    </p>
+
+    <p class="hint">Without a selection, copy behaves normally. Editors and inputs are never affected.</p>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

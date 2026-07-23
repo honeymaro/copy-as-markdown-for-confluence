@@ -1,0 +1,30 @@
+{
+  "name": "confluence-md",
+  "version": "1.0.0",
+  "description": "Copy or export Confluence Cloud pages as Markdown (Chromium + Firefox extension).",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "package": "node build.mjs && node pack.mjs",
+    "test": "node --test",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "turndown": "^7.2.0",
+    "turndown-plugin-gfm": "^1.0.2"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/chrome": "^0.2.2",
+    "@types/node": "^26.1.1",
+    "@types/turndown": "^5.0.6",
+    "esbuild": "^0.24.0",
+    "typescript": "^7.0.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}
