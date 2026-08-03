@@ -26,7 +26,13 @@ const TARGETS = [
     name: 'firefox',
     extra: {
       browser_specific_settings: {
-        gecko: { id: 'confluence-md@maro', strict_min_version: '115.0' },
+        gecko: {
+          id: 'copy-as-markdown-for-confluence@honeymaro',
+          strict_min_version: '115.0',
+          // Firefox now requires an explicit data-collection declaration.
+          // The extension collects nothing, so declare the "none" sentinel.
+          data_collection_permissions: { required: ['none'] },
+        },
       },
     },
   },
